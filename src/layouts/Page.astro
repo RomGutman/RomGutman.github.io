@@ -1,9 +1,38 @@
 ---
 import me from '../data/content.json';
-interface Props { title:string; description:string; archive?:boolean }
-const { title, description, archive=false }=Astro.props;
+interface Props { title:string; description:string; archive?:boolean; publications?: { id:string; title:string }[] }
+const { title, description, archive=false, publications=[] }=Astro.props;
 const home=archive?'./index.html':'';
 const canonical=new URL(archive?'/publications.html':'/',Astro.site);
+const site = new URL('/', Astro.site).href;
+const photo = new URL('/images/rom-photo.webp', site).href;
+const person = {
+  '@type': 'Person', '@id': site + '#person',
+  name: me.name, url: site, image: photo,
+  jobTitle: 'Real-world evidence researcher',
+  worksFor: { '@type': 'Organization', name: 'Clalit Innovation' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Technion – Israel Institute of Technology' },
+  sameAs: [me.scholar, me.linkedin, 'https://github.com/RomGutman']
+};
+const website = {
+  '@type': 'WebSite', '@id': site + '#website',
+  url: site, name: me.name, publisher: { '@id': person['@id'] }
+};
+const page = {
+  '@type': archive ? 'CollectionPage' : 'ProfilePage',
+  '@id': canonical.href + '#page', url: canonical.href, name: title, description,
+  isPartOf: { '@id': website['@id'] },
+  mainEntity: archive ? {
+    '@type': 'ItemList',
+    itemListElement: publications.map(({id, title}, i) => ({
+      '@type': 'ListItem', position: i + 1, name: title,
+      url: canonical.href + '#' + id
+    }))
+  } : person,
+  ...(archive ? { about: { '@id': person['@id'] } } : {})
+};
+const graph = { '@context': 'https://schema.org', '@graph': archive ? [website, person, page] : [website, page] };
+const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -13,11 +42,15 @@ const canonical=new URL(archive?'/publications.html':'/',Astro.site);
   <title>{title}</title>
   <meta name="description" content={description}/>
   <link rel="canonical" href={canonical}/>
+  <script type="application/ld+json" is:inline set:html={jsonLd}></script>
+  <meta property="og:site_name" content={me.name}/>
   <meta property="og:title" content={title}/>
   <meta property="og:type" content="website"/>
   <meta property="og:description" content={description}/>
   <meta property="og:url" content={canonical}/>
-  <meta property="og:image" content={new URL('/images/rom-photo.webp',Astro.site)}/>
+  <meta property="og:image" content={photo}/>
+  <meta property="og:image:alt" content={me.name + ' in the mountains'}/>
+  <meta name="twitter:card" content="summary"/>
   <meta name="theme-color" content="#f5f3ed"/>
   <link rel="icon" href="./favicon.svg"/>
   <link rel="stylesheet" href="./styles.css"/>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://romgutman.com/sitemap.xml

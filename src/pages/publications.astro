@@ -1,17 +1,22 @@
 ---
+import me from '../data/content.json';
 import Page from '../layouts/Page.astro';
 import {getCollection} from 'astro:content';
 const papers=(await getCollection('publications')).sort((a,b)=>b.data.year-a.data.year || a.data.title.localeCompare(b.data.title));
 const groups=[['Journal article','Journal articles','journals'],['Preprint','Preprints','preprints'],['Conference abstract','Conference abstracts','conferences']];
+const sections = groups.map(([type,label,id]) => ({
+  label, id, entries: papers.filter(p => p.data.type === type)
+}));
+const publications = sections.flatMap(({entries}) => entries.map(p => ({id:p.id, title:p.data.title})));
 ---
-<Page archive title="Publications · Rom Gutman" description="Journal articles, preprints, conference abstracts and research software by Rom Gutman and collaborators.">
+<Page archive publications={publications} title="Rom Gutman · Publications in causal inference and healthcare" description="Research by Rom Gutman and collaborators on causal inference, heart failure, survival analysis and machine learning in healthcare. Includes papers, preprints and code.">
   <div class="shell archive">
     <h1>Publications</h1>
-    <nav aria-label="Publication links">{groups.map(([,label,id])=><a href={'#'+id}>{label}</a>)}<a href="https://scholar.google.com/citations?user=kRcGRnsAAAAJ&amp;hl=en">Google Scholar ↗</a></nav>
-    {groups.map(([type,label,id])=>
+    <nav aria-label="Publication links">{groups.map(([,label,id])=><a href={'#'+id}>{label}</a>)}<a href={me.scholar}>Google Scholar ↗</a></nav>
+    {sections.map(({label,id,entries})=>
       <section class="split" id={id}>
         <h2 class="label">{label}</h2>
-        <div>{papers.filter(p=>p.data.type===type).map(({id:key,data:p})=>
+        <div>{entries.map(({id:key,data:p})=>
           <article class="paper" id={key}>
             <time>{p.year}</time>
             <div>
