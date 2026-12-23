@@ -74,7 +74,12 @@ const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
       <div>
         <p class="invitation">{me.contact}</p>
         <a class="contact-link" href={me.linkedin}>Message me on LinkedIn</a>
-        <div class="end"><a href="./Rom-Gutman-CV.pdf">Curriculum vitae (PDF)</a><a href="#top">Back to top</a></div>
+        <nav class="end" aria-label="Profiles and resources">
+          <a href="https://scholar.google.com/citations?user=kRcGRnsAAAAJ&amp;hl=en" rel="me">Google Scholar</a>
+          <a href="https://github.com/RomGutman" rel="me">GitHub</a>
+          <a href="./Rom-Gutman-CV.pdf">CV (PDF)</a>
+          <a href="#top">Back to top</a>
+        </nav>
       </div>
     </div>
   </footer>

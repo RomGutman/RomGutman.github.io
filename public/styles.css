@@ -58,7 +58,9 @@ footer .label,.end a{color:#d5e5dd}
 .invitation{max-width:34ch;font:normal clamp(1.65rem,2.85vw,2.7rem)/1.2 var(--serif);letter-spacing:-.028em;color:var(--paper);text-wrap:pretty}
 .contact-link{display:inline-block;color:#d5e5dd;font-size:1.05rem;margin-top:1.6rem;padding-block:.35rem;text-underline-offset:.35em}
 .contact-link:hover{color:white}
-.end{border-top:1px solid #65746d;margin-top:3.6rem;padding-top:1.35rem;gap:.8rem}
+.end{border-top:1px solid #65746d;margin-top:3.6rem;padding-top:.75rem;justify-content:flex-start;gap:.35rem 1.75rem}
+.end a{display:inline-flex;align-items:center;min-height:2.75rem}
+.end a:last-child{margin-left:auto}
 @media(max-width:1050px){
   .shell{width:91%}
   .hero{gap:5%}
@@ -86,6 +88,8 @@ footer .label,.end a{color:#d5e5dd}
   .end{margin-top:2.5rem}
 }
 @media(max-width:560px){
+  .end{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:.25rem 1rem}
+  .end a:nth-child(even){justify-self:end}
   header nav{width:100%;justify-content:space-between;gap:.5rem}
   header nav a{font-size:.875rem}
 }
