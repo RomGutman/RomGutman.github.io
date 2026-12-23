@@ -1,0 +1,58 @@
+---
+import Page from '../layouts/Page.astro';
+import me from '../data/content.json';
+import {getCollection} from 'astro:content';
+const papers=await getCollection('publications');
+const selected=papers.filter(p=>p.data.selected).sort((a,b)=>a.data.selected!-b.data.selected!);
+const work=me.work.map(w=>{
+  const href=w.link || papers.find(p=>p.id===w.paper)?.data.url;
+  if(!href) throw new Error('Check the reference for '+w.title);
+  return {...w,href};
+});
+---
+<Page title="Rom Gutman · Causal inference and machine learning in healthcare" description="Rom Gutman is a real-world evidence researcher at Clalit Innovation studying treatment decisions and the impact of clinical AI.">
+  <section class="shell hero">
+    <div>
+      <p class="label">{me.name}, PhD</p>
+      <h1>I start with<br/>the <em>problem.</em></h1>
+      <p class="intro">{me.intro}</p>
+      <div class="actions"><a href="#work">Selected work</a><a href="./Rom-Gutman-CV.pdf">View CV (PDF)</a></div>
+    </div>
+    <figure><img src="./images/rom-photo.webp" alt="Rom Gutman in the mountains" width="864" height="1536" fetchpriority="high"/></figure>
+  </section>
+  <section class="shell split" id="work">
+    <h2 class="label">Selected work</h2>
+    <div>
+      {work.map(w=><article class="project">
+        <p class="label">{w.topic}</p><h3>{w.title}</h3>
+        <p>{w.description}</p>
+        {w.contribution && <p>{w.contribution}</p>}
+        <div class="actions">
+          <a href={w.href}>{w.label}</a>
+          {w.secondary && <a href={w.secondary.link}>{w.secondary.label}</a>}
+        </div>
+      </article>)}
+    </div>
+  </section>
+  <section class="tint" id="publications">
+    <div class="shell split">
+      <h2 class="label">Selected publications</h2>
+      <div>
+        {selected.map(({data:p})=>
+          <a class="paper" href={p.url}><time>{p.year}</time>
+            <div><h3>{p.title}</h3><p class="meta">{p.type==='Preprint'?'arXiv preprint':p.venue}</p></div>
+          </a>)}
+        <a class="all" href="./publications.html">All publications and conference abstracts</a>
+      </div>
+    </div>
+  </section>
+  <section class="shell split" id="about">
+    <h2 class="label">About me</h2>
+    <div>
+      <h3>{me.role}</h3>
+      {me.about.map(t=><p>{t}</p>)}
+      <a href="https://github.com/tomer1812/pydts">PyDTS on GitHub</a>
+      <p class="personal">{me.personal}</p>
+    </div>
+  </section>
+</Page>

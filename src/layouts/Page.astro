@@ -1,0 +1,49 @@
+---
+import me from '../data/content.json';
+interface Props { title:string; description:string; archive?:boolean }
+const { title, description, archive=false }=Astro.props;
+const home=archive?'./index.html':'';
+const canonical=new URL(archive?'/publications.html':'/',Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={new URL('/images/rom-photo.webp',Astro.site)}/>
+  <meta name="theme-color" content="#f5f3ed"/>
+  <link rel="icon" href="./favicon.svg"/>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell">
+    <a class="brand" href={home+'#top'}>rom gutman<span>.</span></a>
+    <nav aria-label="Main">
+      <a href={home+'#work'}>Work</a>
+      <a href="./publications.html" aria-current={archive?'page':undefined}>Publications</a>
+      <a href={home+'#about'}>About</a>
+      <a href="./Rom-Gutman-CV.pdf" aria-label="CV (PDF)">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main"><slot/></main>
+  <footer id="contact">
+    <div class="shell split">
+      <h2 class="label">Get in touch</h2>
+      <div>
+        <p class="invitation">{me.contact}</p>
+        <a class="contact-link" href={me.linkedin}>Message me on LinkedIn</a>
+        <div class="end"><a href="./Rom-Gutman-CV.pdf">Curriculum vitae (PDF)</a><a href="#top">Back to top</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

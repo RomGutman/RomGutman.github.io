@@ -1,0 +1,51 @@
+{
+  "name": "Rom Gutman",
+  "linkedin": "https://www.linkedin.com/in/romgutman/",
+  "contact": "I’m open to research collaborations and consulting projects in causal inference and machine learning.",
+  "role": "RWE Researcher at Clalit Innovation",
+  "intro": "I’m Rom. I work on causal inference and machine learning at Clalit Innovation. I’m interested in how we can use healthcare data to help physicians choose a treatment, and how we can tell whether a new tool actually improves care.",
+  "work": [
+    {
+      "topic": "Breast cancer risk assessment",
+      "title": "Who might need a different screening plan?",
+      "description": "Clalit’s WhatsApp questionnaire helps women decide whether to discuss a different screening plan with their family doctor. Clalit announced plans to invite about 1.2 million women aged 25–74 to complete it.",
+      "contribution": "A clinical colleague and I developed the risk score behind the questionnaire. I built the software service that calculates the score from each woman’s answers. My colleague wrote the clinical recommendations, and the wider team built and launched the WhatsApp questionnaire.",
+      "link": "https://www.clalit.co.il/he/your_health/womens/breast_health/Pages/breast-health-questionnaire.aspx",
+      "label": "Clalit’s guide (Hebrew)",
+      "secondary": {
+        "link": "https://www.jns.org/news/israel-news/clalit-to-offer-breast-cancer-risk-assessments-to-1-2-million-women-starting-at-age-25",
+        "label": "Coverage in English"
+      }
+    },
+    {
+      "topic": "Treatment decisions",
+      "title": "Should the diuretic dose change?",
+      "description": "A patient comes in with acute heart failure. During the hospital stay, their kidney function gets worse. Should the physician reduce the diuretic dose, keep it the same, or increase it? That question led my collaborators and me to develop a way to learn and evaluate treatment policies from observational data.",
+      "paper": "clinical",
+      "label": "Read the preprint"
+    },
+    {
+      "topic": "AI in mammography",
+      "title": "What changes when radiologists start using AI?",
+      "description": "At Clalit, I studied whether breast cancer detection rates changed after radiologists began using AI to interpret screening mammograms. In a separate study, I evaluated how well Mirai predicted future breast cancer risk from mammograms in Clalit’s screening population.",
+      "link": "https://abstract2026.expo4u.net/48/",
+      "label": "Impact study (Hebrew)",
+      "secondary": {
+        "link": "https://abstract2026.expo4u.net/99/",
+        "label": "Mirai validation (Hebrew)"
+      }
+    },
+    {
+      "topic": "Causal inference",
+      "title": "How much does calibration matter?",
+      "description": "When we compare treatments using medical records, we often estimate each patient’s probability of receiving a treatment. With Ehud Karavani and Yishai Shimoni, I studied how recalibrating those probabilities affects our estimates of treatment effects.",
+      "paper": "calibration",
+      "label": "Read the study"
+    }
+  ],
+  "about": [
+    "During my PhD and postdoc at the Technion, I worked with Uri Shalit on personalized treatment recommendations. Before my PhD, I wrote software at Intel. I still like building tools that other researchers can use, including PyDTS, a Python package for survival analysis.",
+    "I teach causal inference to clinicians, researchers and data scientists. Over the years, that’s taken me from graduate courses at the Technion to morning meetings in hospital departments. I also mentor researchers working on clinical questions."
+  ],
+  "personal": "Outside work, I’m part of an improv ensemble. I play D&D and video games, and I travel whenever I can."
+}

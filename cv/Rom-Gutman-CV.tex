@@ -1,0 +1,54 @@
+% Compile with XeLaTeX or Tectonic with papers.tex alongside this file.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm,top=17mm,bottom=16mm]{geometry}
+\usepackage{fontspec,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{\setsansfont{TeX Gyre Heros}}
+\definecolor{pine}{HTML}{265849}
+\definecolor{ink}{HTML}{1C2A27}
+\definecolor{slate}{HTML}{475C55}
+\definecolor{rulegreen}{HTML}{BFCFC7}
+\hypersetup{pdftitle={Rom Gutman | Curriculum vitae},pdfauthor={Rom Gutman},colorlinks=true,urlcolor=pine}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\ruleline}{\par\vspace{3pt}{\color{rulegreen}\hrule height .5pt}}
+\newcommand{\sectiontitle}[1]{\par\vspace{10pt}{\rmfamily\fontsize{16}{20}\selectfont\color{pine}#1\par}\ruleline\vspace{7pt}}
+\newcommand{\rowitem}[3]{\par\noindent\begin{minipage}[t]{.196\linewidth}\color{pine}\fontsize{9.5}{13}\selectfont #1\end{minipage}\hfill\begin{minipage}[t]{.80\linewidth}\raggedright\textbf{#2}\if\relax\detokenize{#3}\relax\else\par{\color{slate}#3}\fi\end{minipage}\par\vspace{7pt}}
+\newcommand{\pub}[5]{\par\begin{minipage}[t]{.104\linewidth}\color{pine}#1\end{minipage}\hfill\begin{minipage}[t]{.89\linewidth}\raggedright{\fontsize{10.1}{13}\selectfont\bfseries\href{#2}{#3}\par}{\fontsize{9.1}{12.1}\selectfont #4\par{\color{slate}#5\par}}\end{minipage}\par\vspace{10pt}}
+\newcommand{\profile}{\href{https://www.linkedin.com/in/romgutman/}{linkedin.com/in/romgutman}}
+\newcommand{\foot}[1]{\vfill\ruleline\vspace{6pt}{\color{slate}\small Rom Gutman, PhD\hfill\profile\hfill #1 / 2}\par}
+\begin{document}
+\sffamily\color{ink}\raggedright\fontsize{10.2}{14}\selectfont
+{\rmfamily\fontsize{30}{36}\selectfont Rom Gutman\hspace{5pt}{\fontsize{15}{18}\selectfont PhD}}\hfill\profile\par
+\vspace{4pt}
+{\color{pine}\fontsize{12.5}{16}\selectfont Real-world evidence researcher at Clalit Innovation\par}
+\vspace{8pt}
+I use causal inference and machine learning to study treatment decisions and evaluate clinical tools. My work includes personalized treatment recommendations for heart failure and the evaluation of AI in breast cancer screening.\par
+\sectiontitle{Experience}
+\rowitem{2025–present}{RWE Researcher · Clalit Innovation}{I co-developed the breast cancer risk score behind Clalit’s WhatsApp questionnaire with a clinical colleague and built the scoring service. I also evaluated Mirai and studied the impact of AI on breast cancer detection in routine screening.}
+\rowitem{2024–2025}{Postdoctoral Researcher · Technion}{Worked with clinicians at Rambam Health Care Campus to prepare a treatment recommendation system for clinical evaluation.}
+\rowitem{2025}{Consultant · Machine learning and causal inference}{Advised healthcare and agricultural technology companies and academic research groups on machine learning, causal inference and data analysis.}
+\rowitem{Summer 2021}{Research Intern · IBM}{Studied calibration as a diagnostic for propensity score models.}
+\rowitem{2014–2017}{Software and Systems Engineering · Intel}{Software engineer and business intelligence lead (2014–2016), then systems and software engineer (2016–2017).}
+\sectiontitle{Education}
+\rowitem{2019–2024}{PhD · Technion – Israel Institute of Technology}{Causal machine learning for personalized treatment recommendations.\\Supervised by Prof. Uri Shalit.}
+\rowitem{2017–2019}{MSc studies · Technion}{Causal inference and machine learning in healthcare with Prof. Uri Shalit.}
+\rowitem{2012–2017}{BSc · Technion}{Industrial Engineering and Management, Information Systems, cum laude.}
+\sectiontitle{Teaching and mentoring}
+\rowitem{Clinical research}{Causal inference for clinicians, researchers and data scientists}{I teach clinical and research teams how to evaluate interventions using observational data. I also mentor researchers working on clinical questions.}
+\rowitem{2016–2024}{Teaching Assistant · Technion}{Graduate causal inference (2019–2024) and undergraduate courses in Python, software engineering, data collection and systems design.}
+\rowitem{2019 and 2022}{Mentor · Machine Learning in Healthcare Hackathon}{}
+\sectiontitle{Skills and service}
+\rowitem{Tools and languages}{Python, SQL, R and Git · Fluent in Hebrew and English}{}
+\rowitem{Volunteering}{Magen David Adom · Volunteer EMT and ambulance driver}{}
+\foot{1}
+\newpage
+{\rmfamily\fontsize{25}{30}\selectfont Publications}\hfill{\small\color{slate}Select a title to open the paper.}\par
+\input{papers.tex}
+\vspace{3pt}
+{\small\color{slate}* Equal contribution.}\par
+\sectiontitle{Research software}
+\textbf{\href{https://github.com/tomer1812/pydts}{PyDTS}}\quad Python tools for discrete-time survival analysis with competing risks.\\
+\href{https://tomer1812.github.io/pydts/}{Documentation and examples}\quad ·\quad \href{https://github.com/tomer1812/pydts}{Source code}
+\foot{2}
+\end{document}
