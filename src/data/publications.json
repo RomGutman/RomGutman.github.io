@@ -1,5 +1,13 @@
 [
   {
+    "id":"insights","year":2026,"type":"Preprint",
+    "title":"INSIGHTS: Demonstration-Based Summaries of Time Series Predictors",
+    "authors":["Bar Eini Porat","Rom Gutman","Uri Shalit","Ofra Amir"],
+    "venue":"arXiv","details":"2605.18849",
+    "url":"https://arxiv.org/abs/2605.18849",
+    "extra":{"PDF":"https://arxiv.org/pdf/2605.18849"}
+  },
+  {
     "id":"clinical","year":2025,"type":"Preprint","selected":1,
     "title":"From Observational Data to Clinical Recommendations: A Causal Framework for Estimating Patient-level Treatment Effects and Learning Policies",
     "authors":["Rom Gutman","Shimon Sheiba","Omer Noy Klein","Naama Dekel Bird","Amit Gruber","Doron Aronson","Oren Caspi","Uri Shalit"],
@@ -28,6 +36,14 @@
     "authors":["Rom Gutman","Doron Aronson","Oren Caspi","Uri Shalit"],
     "venue":"European Heart Journal – Digital Health","details":"4(3), 175–187 · Online 2022",
     "url":"https://doi.org/10.1093/ehjdh/ztac054"
+  },
+  {
+    "id":"hf-aki","year":2023,"type":"Conference abstract",
+    "title":"Individualized recommendations for treating patients with acute kidney injury in the setting of acute heart failure by a novel strategy using causal machine learning",
+    "authors":["Oren Caspi","Rom Gutman","Doron Aronson","Uri Shalit"],
+    "venue":"European Journal of Heart Failure","details":"25 (Suppl. 2), p. 314",
+    "url":"https://scholar.google.com/citations?view_op=view_citation&hl=en&user=kRcGRnsAAAAJ&citation_for_view=kRcGRnsAAAAJ:eQOLeE2rZwMC",
+    "extra":{"Abstract book":"https://doi.org/10.1002/ejhf.2927"}
   },
   {
     "id":"mlhc","year":2022,"type":"Conference abstract","equal":true,

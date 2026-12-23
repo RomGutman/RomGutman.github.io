@@ -13,8 +13,8 @@
 \setlength{\parindent}{0pt}
 \newcommand{\ruleline}{\par\vspace{3pt}{\color{rulegreen}\hrule height .5pt}}
 \newcommand{\sectiontitle}[1]{\par\vspace{10pt}{\rmfamily\fontsize{16}{20}\selectfont\color{pine}#1\par}\ruleline\vspace{7pt}}
-\newcommand{\rowitem}[3]{\par\noindent\begin{minipage}[t]{.196\linewidth}\color{pine}\fontsize{9.5}{13}\selectfont #1\end{minipage}\hfill\begin{minipage}[t]{.80\linewidth}\raggedright\textbf{#2}\if\relax\detokenize{#3}\relax\else\par{\color{slate}#3}\fi\end{minipage}\par\vspace{7pt}}
-\newcommand{\pub}[5]{\par\begin{minipage}[t]{.104\linewidth}\color{pine}#1\end{minipage}\hfill\begin{minipage}[t]{.89\linewidth}\raggedright{\fontsize{10.1}{13}\selectfont\bfseries\href{#2}{#3}\par}{\fontsize{9.1}{12.1}\selectfont #4\par{\color{slate}#5\par}}\end{minipage}\par\vspace{10pt}}
+\newcommand{\rowitem}[3]{\par\noindent\begin{minipage}[t]{.196\linewidth}\color{pine}\fontsize{9.5}{13}\selectfont #1\end{minipage}\hfill\begin{minipage}[t]{.80\linewidth}\raggedright\textbf{#2}\if\relax\detokenize{#3}\relax\else\par{\color{slate}#3}\fi\end{minipage}\par\vspace{5.5pt}}
+\newcommand{\pub}[5]{\par\begin{minipage}[t]{.104\linewidth}\color{pine}#1\end{minipage}\hfill\begin{minipage}[t]{.89\linewidth}\raggedright{\fontsize{10.1}{13}\selectfont\bfseries\href{#2}{#3}\par}{\fontsize{9.1}{12.1}\selectfont #4\par{\color{slate}#5\par}}\end{minipage}\par\vspace{9pt}}
 \newcommand{\profile}{\href{https://www.linkedin.com/in/romgutman/}{linkedin.com/in/romgutman}}
 \newcommand{\foot}[1]{\vfill\ruleline\vspace{6pt}{\color{slate}\small Rom Gutman, PhD\hfill\profile\hfill #1 / 2}\par}
 \begin{document}
@@ -26,8 +26,8 @@
 I use causal inference and machine learning to study treatment decisions and evaluate clinical tools. My work includes personalized treatment recommendations for heart failure and the evaluation of AI in breast cancer screening.\par
 \sectiontitle{Experience}
 \rowitem{2025–present}{RWE Researcher · Clalit Innovation}{I co-developed the breast cancer risk score behind Clalit’s WhatsApp questionnaire with a clinical colleague and built the scoring service. I also evaluated Mirai and studied the impact of AI on breast cancer detection in routine screening.}
-\rowitem{2024–2025}{Postdoctoral Researcher · Technion}{Worked with clinicians at Rambam Health Care Campus to prepare a treatment recommendation system for clinical evaluation.}
 \rowitem{2025}{Consultant · Machine learning and causal inference}{Advised healthcare and agricultural technology companies and academic research groups on machine learning, causal inference and data analysis.}
+\rowitem{2024}{Postdoctoral Researcher · Prof. Uri Shalit’s lab, Technion}{Led research on personalized diuretic dosing for patients with acute heart failure and kidney injury. Mentored students and worked with clinicians at Rambam Health Care Campus to prepare the system for clinical evaluation.}
 \rowitem{Summer 2021}{Research Intern · IBM}{Studied calibration as a diagnostic for propensity score models.}
 \rowitem{2014–2017}{Software and Systems Engineering · Intel}{Software engineer and business intelligence lead (2014–2016), then systems and software engineer (2016–2017).}
 \sectiontitle{Education}
@@ -43,7 +43,7 @@ I use causal inference and machine learning to study treatment decisions and eva
 \rowitem{Volunteering}{Magen David Adom · Volunteer EMT and ambulance driver}{}
 \foot{1}
 \newpage
-{\rmfamily\fontsize{25}{30}\selectfont Publications}\hfill{\small\color{slate}Select a title to open the paper.}\par
+{\rmfamily\fontsize{25}{30}\selectfont Publications}\hfill{\small\href{https://scholar.google.com/citations?user=kRcGRnsAAAAJ\&hl=en}{Google Scholar}}\par
 \input{papers.tex}
 \vspace{3pt}
 {\small\color{slate}* Equal contribution.}\par

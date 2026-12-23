@@ -10,10 +10,16 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "5.18.2"
+    "astro": "7.5.3"
   },
   "devDependencies": {
-    "typescript": "^5.0.0",
-    "@astrojs/check": "0.9.6"
+    "@astrojs/check": "0.9.12",
+    "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

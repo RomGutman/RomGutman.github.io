@@ -15,5 +15,9 @@ with (root/'cv/papers.tex').open('w') as out:
                 a=r'\textbf{Rom Gutman}' if name=='Rom Gutman' else tex(name)
                 if p.get('equal') and i<2: a+='*'
                 names.append(a)
-            fields=[str(p['year']),p['url'],tex(p['title']),', '.join(names),tex(p['venue']+' · '+p['details'])]
+            venue=tex(p['venue']+' · '+p['details'])
+            preprint=p.get('extra',{}).get('Preprint')
+            if preprint:
+                venue+=r' · \href{'+preprint+r'}{arXiv preprint}'
+            fields=[str(p['year']),p['url'],tex(p['title']),', '.join(names),venue]
             print(r'\pub' + ''.join('{'+f+'}' for f in fields),file=out)

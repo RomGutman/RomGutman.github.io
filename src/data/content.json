@@ -44,7 +44,8 @@
     }
   ],
   "about": [
-    "During my PhD and postdoc at the Technion, I worked with Uri Shalit on personalized treatment recommendations. Before my PhD, I wrote software at Intel. I still like building tools that other researchers can use, including PyDTS, a Python package for survival analysis.",
+    "I did my PhD with Uri Shalit at the Technion. In 2024, I stayed on as a postdoc in his lab and led the research on diuretic dosing. I mentored students and worked with clinicians at Rambam to get our system ready for clinical evaluation.",
+    "Before my PhD, I wrote software at Intel. I still like building tools that other researchers can use, including PyDTS, a Python package for survival analysis.",
     "I teach causal inference to clinicians, researchers and data scientists. Over the years, that’s taken me from graduate courses at the Technion to morning meetings in hospital departments. I also mentor researchers working on clinical questions."
   ],
   "personal": "Outside work, I’m part of an improv ensemble. I play D&D and video games, and I travel whenever I can."
